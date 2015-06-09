@@ -24,7 +24,7 @@ Directives is an object that mirrors the json document that you are rendering. T
 Thus if you would want to change the style of a tag you could use this:
 
 ```javascript
-var json = { FirstName: 'Jonas` };
+var json = { FirstName: 'Jonas' };
 var directives = { FirstName: style(value) { return 'color:red'; } };
 context.render(json, directives);
 ```
