@@ -1,4 +1,4 @@
-There are several rending examples in the [demos](https://github.com/jgauffin/griffin.yo/tree/master/demos/html/Rendering) folder.
+There are several rendering examples in the [demos](https://github.com/jgauffin/griffin.yo/tree/master/demos/html/Rendering) folder.
 
 ### How it works
 
