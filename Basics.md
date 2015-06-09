@@ -56,7 +56,7 @@ The library only leaves the following guarantees for view models:
 
 The same VM object can therefore be reused each time the same route is invoked. It's therefore recommended that you do all bootstrapping in the `activate` method and not the constructor.
 
-During activation the VM can use the following interface to get read:
+During activation the VM can use the following interface to get ready:
 
 ```csharp
 /**
