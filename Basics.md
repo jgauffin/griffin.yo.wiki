@@ -114,3 +114,24 @@ During activation the VM can use the following interface to get ready:
     }
 ```
 
+### Displaying content
+
+Typically the result from the view/viewmodels are rendered into the main content div `#YoView`. But that is not an requirement.
+
+ViewModels can be mapped to any HTML element in the main layout HTML page. Simply specify the target id when adding the routes:
+
+```javascript
+spa.mapRoute('/', 'home/index');
+spa.mapRoute('/user/:userId/brief', 'user/brief', "sideBar");
+spa.mapRoute('/forum/:forumId/brief', 'forum/brief', "sideBar");
+```
+
+In that way you do not have to keep track of where content should go inside the VMs. Just render links as normal and let the library push the view into the correct view container.
+
+### Routes
+
+This library will execute the router each time the document hash have been changed, not matter if the user clicked on a link with a hash `<a href="#/user/1">Display user</a>` or if you used JavaScript `document.location.hash = "#/user/1";`.
+
+Another nice feature is that the library will automatically resolve route data in all links that are present in views. i.e. if you have  `<a href="/user/:userId/details">Back to user</a>` the `:userId` will be replaced with the correct id before the view is attached to the HTML document.
+
+
