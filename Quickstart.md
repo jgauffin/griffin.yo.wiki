@@ -1,0 +1,136 @@
+1. Start by downloading the script (`Griffin.Yo.js` or `Griffin.Yo.ts`)
+2. Create a new empty HTML page in your project (the layout HTML)
+3. Add a DIV in it where the content should be rendered, give it the attribute `id="YoView"` 
+4. Add the script and routes.
+
+Example page:
+
+```html
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Demo</title>
+</head>
+    <body>
+        <div id="YoView">
+        </div>
+        <div class="navigation">
+            <a href="#users/1">Show user</a>
+            <a href="#/">Index</a>
+        </div>
+        <script src="Yo.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            var spa = new Griffin.Yo.Spa('DemoApp');
+            spa.mapRoute('', 'home/index');
+            spa.mapRoute('user/:id', 'users/details');
+            spa.mapRoute('users/', 'users/list');
+            spa.run();
+        </script>
+    </body>
+</html>
+```
+
+If you take a look at the routes you'll see that the user details route contains `:id`. That's how you bind variables in routes. To access them in view models you would in this case use `context.routeData['id']`.
+
+The `DemoApp` argument to the constructor is used for namespacing/closures. The view model is declared in it.
+
+### View model
+
+The purpose if the view model is to take the information from your business layer and adapt it for a view (or take the information from the view and adapt it for the business layer).
+
+Thus all logic in it should have just that specialized purpose. This library do not care if your business logic is located server side (and interacted with using ajax/websockets) or if it's somewhere else in the website as javascript. That's entirely up to you. 
+
+TypeScript example:
+
+```javascript
+/// <reference path="../../Yo.ts"/> 
+ 
+module DemoApp.Users {
+    import Yo = Griffin.Yo;
+ 
+    export class DetailsViewModel implements Yo.IViewModel {
+        public getTitle(): string {
+            return 'User details';
+        }
+ 
+        public activate(context: Yo.IActivationContext): void {
+ 
+            //rendering.
+            context.render({ Name: 'Hello world users' });
+ 
+            //You can load data like this:
+            Yo.Http.get('/user/' + context.routeData['id'], xhr => {
+                context.render(xhr.responseBody);
+            });
+        }
+ 
+        public deactivate() {
+          //invoked when the user navigates to another page.
+        }
+    }    
+}
+```
+
+... or in plain JavaScript:
+
+```javascript
+var BasicApp = BasicApp || {};
+BasicApp.Users = BasicApp.Users || {};
+BasicApp.Users.DetailsViewModel = (function () {
+    function DetailsViewModel() {
+    }
+    DetailsViewModel.prototype.getTitle = function () {
+        return 'User details';
+    };
+    
+    // the context keeps everything scoped
+    // to within the element (i.e. section of the main view)
+    // that is the target for this view model.
+    //
+    // thus the VM only needs to know how to render information
+    // and not where.
+    DetailsViewModel.prototype.activate = function (context) {
+        
+        //Data is rendered into view 
+        //before it's appended to the document
+        context.render({ Name: 'Listing users' });
+        
+        //resolve = model ready to be rendered.
+        context.resolve();
+    }
+    
+    DetailsViewModel.prototype.deactivate = function () {
+    };
+    return DetailsViewModel;
+})();
+```
+
+### View
+
+The view is just plain HTML. Griffin.Yo do not use any directives or similar. At most you use the attribute `data-name` to be able to allow the rendered to map the JSON documents to the view. But it works just as fine with the `id` attribute or the `name` attribute for input elements.
+
+```html
+<div id="DetailsView">
+    <h1 data-name="Name"></h1>
+    <table>
+        <tbody>
+            <tr data-name="Users">
+                <td data-name="Id"></td>
+                <td data-name="UserName"></td>
+            </tr>
+ 
+        </tbody>
+    </table>
+    <div data-name="Address">
+        <div data-name="Postal">
+            <span data-name="ZipCode"></span>
+            <span data-name="City"></span>
+            <input name="Name" />
+        </div>
+    </div>
+</div>
+```
+
+### Conclusion
+
+That's all that is required to get started. Read the other wiki pages for more information about rendering, routes or view models.
