@@ -36,7 +36,7 @@ There is no need to render the entire view in one go. It's perfectly fine do par
 For instance if you first render a huge document:
 
 ```javascript
-var hugeJson = { /*Lots of fields* };
+var hugeJson = { /*Lots of fields*/ };
 context.render(hugeJson);
 ```
 you could later on only update a subset:
