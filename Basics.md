@@ -1,6 +1,5 @@
 The concept of this library is based on MVVM (Model, View, ViewModel) where you is responsible of the model (aka business layer).
 
-This page is more about explaining the mechanics of each part in the library. Read the quick start if you are more interested in just using them.
 
 ### Basic requirement
 
@@ -10,13 +9,13 @@ The motivation to that is that a VM is just used to take information from the mo
 
 ### Initialization
 
-Once a new route have been selected this library will load the view model and the view from server side. Those documents (the JavaScript and the html page) will then be cached within the library. So the next time the same route is requested the documents will just be taken from the cache.
+When a new route have been selected this library will load the view model and the view from server side (using HTTP get). Those documents (the JavaScript and the html page) will then be cached within the library. The next time the same route is requested the documents will just be taken from the cache.
 
-Once the documents are loaded the library will generate a new `HTMLElement` and put the contents of the view inside it. The element is not attached to the document yet. Once the view is loaded the library will put the script inside a `SCRIPT` tag and then load the view model.
+Once the documents have been fetched the library will generate a new `HTMLElement` and put the contents of the view inside it. The view element is not attached to the document yet. After that the library will put the view model script inside a `SCRIPT` tag and then load the view model and instantiate it.
 
-Once the VM is loaded the `activate` function will be invoked. The VM know have a chance to load information from the server (through ajax) or do whatever it need to do be able to populate the view. Once the VM has all it's information it can use `context.render` to populate the view.
+Once the VM have been created the `activate` function will be invoked. The VM now have a chance to load information from the server (through ajax) or do whatever it need to do be able to populate the view. When the VM has all it's information it can use `context.render` to populate the view.
 
-Once the VM is ready it MUST invoke `context.resolve()` to tell Griffin.Yo that the view is ready to be displayed. Only then will the view be attached to the HTML document.
+When the VM is ready it MUST invoke `context.resolve()` to tell Griffin.Yo that the view is ready to be displayed. Only then will the view element be attached to the HTML document.
 
 This technique eliminates partial updates of the view (especially if you fetch information from server side).
 
