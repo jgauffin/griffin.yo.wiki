@@ -131,6 +131,16 @@ The view is just plain HTML. Griffin.Yo do not use any directives or similar. At
 </div>
 ```
 
+### Navigation
+
+The library listens on the `hashchange` event and will load new view models when the hash changes.
+
+Hence you do not need to do anything more than change the hash like `window.location.hash = "#/user/1"` to load another view model.
+
+That means that you can also use regular links in your views to trigger navigation (as long as they are hash links).
+
+The library also support `hashbangs` (#!) as long as you take care of the server side requests.
+
 ### Conclusion
 
 That's all that is required to get started. Read the other wiki pages for more information about rendering, routes or view models.
