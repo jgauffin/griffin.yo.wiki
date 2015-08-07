@@ -12,7 +12,12 @@ Views should do not contain decorators or similar. Instead you use directives du
 To localize dates you could for instance use:
 
 ```javascript
-context.render(yourJson, { CreatedAtUtc: text(value) { return new Date(value).toLocalString(); }});
+var directives = { 
+    CreatedAtUtc: text(value) { 
+        return new Date(value).toLocalString(); 
+    }
+};
+context.render(yourJson, directives);
 ```
 
 That localization works as long as the user have specified it's language in the browser settings. To force a specific locale you need to use a third party library like `globalize`.
