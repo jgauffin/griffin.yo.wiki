@@ -112,7 +112,7 @@ But if your collection contains complex objects you simply specify the name of t
 ```html
 <div data-collection="Addresses">
     <label>Enter your addresses</label>
-    <input name="Street value="Here1" />
+    <input name="Street" value="Here1" />
     <input name="City" value="Falun" />
     <input name="Street" value="Here2" />
     <input name="City" value="Stockholm" />
