@@ -114,20 +114,27 @@ BasicApp.Users.DetailsViewModel = (function () {
 
 ### View
 
-The view is just plain HTML. Griffin.Yo do not use any directives or similar. At most you use the attribute `data-name` to be able to allow the rendered to map the JSON documents to the view. But it works just as fine with the `id` attribute or the `name` attribute for input elements.
+The view is just plain HTML with a view special attributes:
+
+* data-name: Identifies the property in your DTO/json object.
+* data-collections: Identifies the property in your DTO/json object (should be rendered as a collection).
+
+`data-name` can be exchanged with the regular `name` and `id` attributes, while `data-collection` always have to be used for collections.
 
 ```html
 <div id="DetailsView">
     <h1 data-name="Name"></h1>
     <table>
         <tbody>
-            <tr data-name="Users">
+            <tr data-collection="Users">
                 <td data-name="Id"></td>
                 <td data-name="UserName"></td>
             </tr>
  
         </tbody>
     </table>
+    <div data-unless="Users">No users have been added</div>
+
     <div data-name="Address">
         <div data-name="Postal">
             <span data-name="ZipCode"></span>
