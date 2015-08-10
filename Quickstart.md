@@ -32,7 +32,12 @@ Example page:
 
 If you take a look at the routes you'll see that the user details route contains `:id`. That's how you bind variables in routes. To access them in view models you would in this case use `context.routeData['id']`.
 
-The `DemoApp` argument to the constructor is used for namespacing/closures. The view model is declared in it.
+The `DemoApp` argument to the constructor is used for namespacing/closures. The view model is declared in it. 
+
+View models should per default be located in the folder specified in the route. For instance the `DetailsViewModel` should be located in the folder `ViewModels\Users\DetailsViewModel.js`, while the `IndexViewModel` should be located in the `ViewModels\Home\IndexViewModel.js` folder. 
+
+Views are located under the `Views` folder. In the above example they are defined as `Views\Home\Index.html` and `Views\Users\Details.html`
+
 
 ### View model
 
@@ -40,10 +45,12 @@ The purpose if the view model is to take the information from your business laye
 
 Thus all logic in it should have just that specialized purpose. This library do not care if your business logic is located server side (and interacted with using ajax/websockets) or if it's somewhere else in the website as javascript. That's entirely up to you. 
 
+
+
 TypeScript example:
 
 ```javascript
-/// <reference path="../../Yo.ts"/> 
+/// <reference path="../../Griffin.Yo.ts"/> 
  
 module DemoApp.Users {
     import Yo = Griffin.Yo;
